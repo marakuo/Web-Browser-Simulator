@@ -17,7 +17,7 @@ return q->size;
 }
 
 bool enqueue(Queue *q, const char *file) {
-struct QNode* n =(QNode*)malloc(sizeof(struct QNode*));
+struct QNode* n = malloc(sizeof(struct QNode));  
 if (n == NULL) {
     return false;
 }
@@ -58,6 +58,7 @@ if (queue_empty(q)) {
 struct QNode* temp = q->front;
 strncpy(out , temp->file, QUEUE_URL_LEN - 1);   
 out[QUEUE_URL_LEN - 1] = '\0';
+  return true;
 }
 
 void queue_clear(Queue *q) {
