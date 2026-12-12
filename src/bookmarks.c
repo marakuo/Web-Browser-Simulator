@@ -153,3 +153,4 @@ int bmLoadFromFile(Bookmarks *b, const char *filename) {
 
     fclose(fp);
     return 1;
+}

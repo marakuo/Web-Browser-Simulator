@@ -18,7 +18,6 @@ int stack_pop(Stack *stack,char *url);
 int stack_peek(Stack *stack,char *url);
 void stack_clear(Stack *stack);
 
-
-
+void showHistory(Stack *back, Stack *forward, const char *current);
 
 #endif //WEB_BROWSER_SIMULATOR_STACK_H
