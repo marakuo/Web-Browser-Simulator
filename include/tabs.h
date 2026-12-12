@@ -34,3 +34,4 @@ void freeAllTabs(
     TabList *t); /* frees every tab, call once when the program exits */
 
 #endif // WEB_BROWSER_SIMULATOR_TABS_H
+

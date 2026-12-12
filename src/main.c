@@ -38,16 +38,27 @@ int main(void) {
         if (fgets(line, sizeof(line), stdin) == NULL)
             break;                       /* EOF (Ctrl+D / Ctrl+Z) */
 
+        if (strchr(line, '\n') == NULL) {   /* line too long: drop the rest */
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF) {}
+        }
+
         cmd[0] = '\0';
         arg[0] = '\0';
         /* first word = command, rest of the line = argument */
         if (sscanf(line, "%63s %511[^\n]", cmd, arg) < 1)
             continue;                    /* empty line */
 
+        /* remove trailing spaces from the argument */
+        for (size_t n = strlen(arg); n > 0 && strchr(" \t\r", arg[n - 1]); n--)
+            arg[n - 1] = '\0';
+
         if (strcmp(cmd, "visit") == 0) {
             /* README: each successful visit enqueues index.html, style.css, script.js */
-            if (visit(&tabs, arg))
+            if (visit(&tabs, arg)) {
                 enqueuePageFiles(&q, tabs.active->current);
+                processAll(&q);
+            }
         }
         else if (strcmp(cmd, "back") == 0) {
             goBack(&tabs);
@@ -133,3 +144,4 @@ int main(void) {
     printf("Goodbye!\n");
     return 0;
 }
+

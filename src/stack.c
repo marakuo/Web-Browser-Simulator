@@ -83,3 +83,4 @@ void showHistory(Stack *back, Stack *forward, const char *current) {
     printf("  --------------------------------------\n");
 }
 
+

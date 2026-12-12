@@ -44,7 +44,7 @@ void processOne(Queue *q) {
     {
         putchar('#');
         fflush(stdout);
-        delay_ms(30);
+        delay_ms(10);
     }
     printf("] done\n");
 }

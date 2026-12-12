@@ -2,8 +2,6 @@
 #include <string.h>
 #include "browser.h"
 
-#define BLANK_PAGE "about:blank"
-
 static void set_current(Tab *tab, const char *src) {
     strncpy(tab->current, src, max_url_len - 1);
     tab->current[max_url_len - 1] = '\0';
@@ -22,14 +20,13 @@ int visit(TabList *t, const char *url) {
         return 0;
     }
 
-    int remember = (strcmp(tab->current, BLANK_PAGE) != 0);
-    if (remember && stack_full(&tab->back)) {
+    if (stack_full(&tab->back)) {
         printf("  History is full (%d pages): can't visit a new page.\n", MAX);
         return 0;
     }
 
   
-    if (remember) stack_push(&tab->back, tab->current);
+    stack_push(&tab->back, tab->current);
 
 
     stack_clear(&tab->forward);

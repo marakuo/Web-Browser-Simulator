@@ -143,14 +143,14 @@ int bmLoadFromFile(Bookmarks *b, const char *filename) {
     b->size = 0;
     char line[URL_LEN];
 
-    while (b->size < b->capacity && fgets(line, URL_LEN, fp) != NULL) {
+    while (fgets(line, URL_LEN, fp) != NULL) {
         line[strcspn(line, "\r\n")] = '\0';
         if (line[0] != '\0') {
-            strcpy(b->items[b->size], line);
-            b->size++;
+            bmAdd(b, line);
         }
     }
 
     fclose(fp);
     return 1;
 }
+

@@ -21,3 +21,4 @@ void stack_clear(Stack *stack);
 void showHistory(Stack *back, Stack *forward, const char *current);
 
 #endif //WEB_BROWSER_SIMULATOR_STACK_H
+

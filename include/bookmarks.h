@@ -15,3 +15,4 @@ int bmSaveToFile(const Bookmarks *b, const char *filename);
 int bmLoadFromFile(Bookmarks *b, const char *filename);
 
 #endif //WEB_BROWSER_SIMULATOR_BOOKMARKS_H
+

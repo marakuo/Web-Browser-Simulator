@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "ui.h"
 
-#define BAR_WIDTH 65
+#define BAR_WIDTH 69
 
 static void border(void) 
 {
@@ -16,7 +16,7 @@ void drawBar(TabList *t)
     Tab *a = t->active;
     putchar('\n');
     border();
-    printf("| Tab %d  | [%c Back] [%c Fwd] | URL: %-30.30s |\n", a->id,
+    printf("| Tab %-2d | [%c Back] [%c forward] | URL: %-30.30s |\n", a->id,
            stack_empty(&a->back) ? '-' : '<',
            stack_empty(&a->forward) ? '-' : '>',
            a->current);
