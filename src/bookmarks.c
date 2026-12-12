@@ -87,3 +87,69 @@ void bmFree(Bookmarks *b)
     b->capacity = 0;
     b->size = 0;
 }
+void bmShow(const Bookmarks *b) {
+    if (b == NULL || b->size <= 0) {
+        printf("  No bookmarks yet.\n");
+        return;
+    }
+
+    for (int i = 0; i < b->size; i++) {
+        printf("  %d. * %s\n", i + 1, b->items[i]);
+    }
+}
+
+int bmDelete(Bookmarks *b, int index) {
+    if (b == NULL || b->items == NULL) {
+        return 0;
+    }
+    if (index < 1 || index > b->size) {
+        return 0;
+    }
+
+    for (int i = index - 1; i < b->size - 1; i++) {
+        strcpy(b->items[i], b->items[i + 1]);
+    }
+
+    b->size--;
+    return 1;
+}
+int bmSaveToFile(const Bookmarks *b, const char *filename) {
+    if (b == NULL || filename == NULL) {
+        return 0;
+    }
+
+    FILE *fp = fopen(filename, "w");
+    if (fp == NULL) {
+        return 0;
+    }
+
+    for (int i = 0; i < b->size; i++) {
+        fprintf(fp, "%s\n", b->items[i]);
+    }
+
+    fclose(fp);
+    return 1;
+}
+int bmLoadFromFile(Bookmarks *b, const char *filename) {
+    if (b == NULL || b->items == NULL || filename == NULL) {
+        return 0;
+    }
+
+    FILE *fp = fopen(filename, "r");
+    if (fp == NULL) {
+        return 0;
+    }
+
+    b->size = 0;
+    char line[URL_LEN];
+
+    while (b->size < b->capacity && fgets(line, URL_LEN, fp) != NULL) {
+        line[strcspn(line, "\r\n")] = '\0';
+        if (line[0] != '\0') {
+            strcpy(b->items[b->size], line);
+            b->size++;
+        }
+    }
+
+    fclose(fp);
+    return 1;
