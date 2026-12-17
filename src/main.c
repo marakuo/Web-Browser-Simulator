@@ -20,6 +20,7 @@ int main(void) {
     /* ---------- 1. Initialization ---------- */
     tabsInit(&tabs);          /* creates the first tab (about:blank) */
     bmInit(&bm);
+    bmLoadFromFile(&bm, "bookmarks.txt");
     queue_init(&q);
 
     printf("=== Web Browser Simulator ===\n");
@@ -137,6 +138,7 @@ int main(void) {
     }
 
     /* ---------- 3. Cleanup ---------- */
+    bmSaveToFile(&bm, "bookmarks.txt");
     bmFree(&bm);
     queue_clear(&q);
     freeAllTabs(&tabs);
