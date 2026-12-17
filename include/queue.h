@@ -2,8 +2,7 @@
 #define WEB_BROWSER_SIMULATOR_QUEUE_H
 
 #include <stdbool.h>
-
-#define QUEUE_URL_LEN 272
+#include "common.h"
 
 typedef struct QNode {
     char file[QUEUE_URL_LEN];

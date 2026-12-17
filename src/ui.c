@@ -10,7 +10,7 @@ static void border(void)
     puts("+");
 }
 
-void drawBar(TabList *t) 
+void drawBar(const TabList *t)
 {
     if (!t || !t->active) return;
     Tab *a = t->active;

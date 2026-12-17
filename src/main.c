@@ -21,6 +21,11 @@ int main(void) {
     tabsInit(&tabs);          /* creates the first tab (about:blank) */
     bmInit(&bm);
     bmLoadFromFile(&bm, "bookmarks.txt");
+    if (bm.items == NULL) {
+        printf("Memory allocation failed.\n");
+        freeAllTabs(&tabs);
+        return 1;
+    }
     queue_init(&q);
 
     printf("=== Web Browser Simulator ===\n");
@@ -57,8 +62,12 @@ int main(void) {
         if (strcmp(cmd, "visit") == 0) {
             /* README: each successful visit enqueues index.html, style.css, script.js */
             if (visit(&tabs, arg)) {
-                enqueuePageFiles(&q, tabs.active->current);
-                processAll(&q);
+                /* load the page files through their own queue so the
+                   user's 'download' queue is left untouched */
+                Queue pageQ;
+                queue_init(&pageQ);
+                enqueuePageFiles(&pageQ, tabs.active->current);
+                processAll(&pageQ);
             }
         }
         else if (strcmp(cmd, "back") == 0) {
@@ -101,6 +110,7 @@ int main(void) {
                 int r = bmAdd(&bm, tabs.active->current);
                 if (r == 1) printf("  Bookmarked %s\n", tabs.active->current);
                 else if (r == 0) printf("  Already bookmarked.\n");
+                else printf("  Could not add bookmark.\n");
             }
         }
         else if (strcmp(cmd, "bookmarks") == 0) {
@@ -146,4 +156,3 @@ int main(void) {
     printf("Goodbye!\n");
     return 0;
 }
-

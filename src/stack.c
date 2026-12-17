@@ -6,25 +6,23 @@ void stack_init(Stack *stack) {
     if (!stack)return;
     stack->top=-1;
 }
-int stack_empty(Stack *stack) {
+int stack_empty(const Stack *stack) {
     return (!stack||stack->top==-1);
 }
 
-int stack_full(Stack *stack) {
+int stack_full(const Stack *stack) {
     return (stack&&stack->top==MAX-1);
 }
-int stack_size(Stack *stack) {
+int stack_size(const Stack *stack) {
     if (!stack) return 0;
     return stack->top+1;
 }
-int stack_push(Stack *stack, char *url) {
+int stack_push(Stack *stack, const char *url) {
     if (!stack || !url) return 0;
     if (stack_full(stack)) {
-        printf("stack is full\n");
         return 0;
     }
     if (strlen(url) >= max_url_len) {
-        printf("URL is too long\n");
         return 0;
     }
     stack->top++;
@@ -35,7 +33,6 @@ int stack_push(Stack *stack, char *url) {
 int stack_pop(Stack *stack,char *url) {
     if (!url)return 0;
     if (stack_empty(stack)) {
-        printf("stack is empty\n");
         return 0;
     }
     strcpy(url, stack->data[stack->top]);
@@ -46,7 +43,6 @@ int stack_pop(Stack *stack,char *url) {
 int stack_peek(Stack *stack,char *url) {
     if (!url)return 0;
     if (stack_empty(stack)) {
-        printf("stack is empty\n");
         return 0;
     }
     strcpy(url, stack->data[stack->top]);
@@ -59,7 +55,7 @@ void stack_clear(Stack *stack) {
 }
 //---------------------------------------------
 
-void stack_print(Stack *stack) {
+static void stack_print(const Stack *stack) {
     if (stack_empty(stack)) {
         printf("    (empty)\n");
         return;
@@ -71,7 +67,7 @@ void stack_print(Stack *stack) {
     }
 }
 
-void showHistory(Stack *back, Stack *forward, const char *current) {
+void showHistory(const Stack *back, const Stack *forward, const char *current) {
     printf("\n  ---------- Browsing History ----------\n");
     printf("  Current : %s\n", (current && current[0]) ? current : "(none)");
 
@@ -82,5 +78,3 @@ void showHistory(Stack *back, Stack *forward, const char *current) {
     stack_print(forward);
     printf("  --------------------------------------\n");
 }
-
-

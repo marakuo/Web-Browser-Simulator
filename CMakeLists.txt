@@ -16,3 +16,9 @@ add_executable(Web_Browser_Simulator
 )
 
 target_include_directories(Web_Browser_Simulator PRIVATE include)
+
+if (MSVC)
+    target_compile_options(Web_Browser_Simulator PRIVATE /W4)
+else()
+    target_compile_options(Web_Browser_Simulator PRIVATE -Wall -Wextra -Wpedantic)
+endif()

@@ -4,7 +4,7 @@
 #include <string.h>
 
 // tabs counter
-int count_Tabs(TabList *t) {
+int count_Tabs(const TabList *t) {
   if (t == NULL)
     return 0;
   Tab *temp = t->head;
@@ -16,7 +16,7 @@ int count_Tabs(TabList *t) {
   return ctr;
 }
 // list tabs
-void list_Tabs(TabList *t) {
+void list_Tabs(const TabList *t) {
   // no tabs or empty tablist
   if (t == NULL || t->head == NULL) {
     printf("No Tabs open\n");

@@ -1,7 +1,5 @@
-
-
 #ifndef WEB_BROWSER_SIMULATOR_COMMON_H
 #define WEB_BROWSER_SIMULATOR_COMMON_H
 #define URL_LEN 256
+#define QUEUE_URL_LEN (URL_LEN + 16) /* room for "/index.html" etc. */
 #endif //WEB_BROWSER_SIMULATOR_COMMON_H
-

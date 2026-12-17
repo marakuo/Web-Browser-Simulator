@@ -3,7 +3,7 @@
 
 #include "tabs.h"
 
-void drawBar(TabList *t);
+void drawBar(const TabList *t);
 void help(void);
 
 #endif

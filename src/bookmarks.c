@@ -1,5 +1,3 @@
-
-
 #include "bookmarks.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -12,10 +10,9 @@ void bmInit(Bookmarks *b)
     b ->size = 0;
     b->items = calloc(b->capacity , sizeof(*b->items));
 
-    // check if memory allocation is successfully
+    // check if memory allocation is successfully (caller checks b->items)
     if (b->items == NULL)
     {
-        printf("Memory allocation Fail ! \n");
         b->capacity = 0;
     }
 
@@ -24,15 +21,13 @@ void bmInit(Bookmarks *b)
 int  bmAdd(Bookmarks *b, const char *url)
 {
     // check if memory allocation is successfully 
-    if (b->items == NULL)
+    if (b->items == NULL || url == NULL)
     {
-        printf("memory allocation fail !\n");
         return -1;
     }
     // check if url is repeated
     if (bmFind(b,url) >= 0)
     {
-        printf("Please Try a different one! \n");
         return 0;
     }
     
@@ -43,13 +38,11 @@ int  bmAdd(Bookmarks *b, const char *url)
         void* temp = realloc(b->items  , 2 * b->capacity * sizeof(*b->items));
         if(temp == NULL)
         {
-            printf("Memory allocation Failed !\n");
             return -1;
         }
         b->capacity = 2 * b->capacity;
         b->items = temp;
         memset(b->items + old_capacity, 0, (b->capacity - old_capacity) * sizeof(*b->items));
-        printf("Size is doubled successfully ! \n");
     }
 
     // add url to the dynamic array
@@ -153,4 +146,3 @@ int bmLoadFromFile(Bookmarks *b, const char *filename) {
     fclose(fp);
     return 1;
 }
-

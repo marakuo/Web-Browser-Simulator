@@ -10,3 +10,5 @@ test.c
 build/
 bin/
 cmake-build-debug/
+cmake-build-*/
+.idea/

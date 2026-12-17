@@ -1,3 +1,4 @@
+#define _POSIX_C_SOURCE 199309L
 #include <stdio.h>
 #include "loader.h"
 
@@ -7,7 +8,7 @@
     #include <time.h>
 #endif
 
-static void delay_ms(int ms) 
+static void delay_ms(int ms)
 {
 #ifdef _WIN32
     Sleep(ms);
